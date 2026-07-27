@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WhatsApp QR</title>
+</head>
+<body>
+
+<h2>WhatsApp QR</h2>
+
+<img id="qr" width="350">
+
+<script>
+
+async function loadQR(){
+
+    const res = await fetch("http://localhost:3000/qr");
+    const data = await res.json();
+
+    if(data.connected){
+
+        document.body.innerHTML="<h2>✅ WhatsApp Connected</h2>";
+        return;
+
+    }
+
+    if(data.qr){
+
+        document.getElementById("qr").src=data.qr;
+
+    }
+
+}
+
+loadQR();
+
+setInterval(loadQR,2000);
+
+</script>
+
+</body>
+</html>
